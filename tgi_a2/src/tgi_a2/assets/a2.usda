@@ -1,0 +1,803 @@
+#usda 1.0
+(
+    defaultPrim = "A2"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "A2" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Xform "base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00698259, -0.000712858, 0.0128895)
+        float3 physics:diagonalInertia = (0.472398, 0.407723, 0.141627)
+        float physics:mass = 19.651
+        quatf physics:principalAxes = (-0.00152907, 0.699583, -0.00252986, 0.714546)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.12, 0.14, 0.085)
+            double3 xformOp:translate = (0, 0, 0.007)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.04, 0.025, 0.01)
+            double3 xformOp:translate = (0.25, 0, 0.119)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999888, 0, -0.0149994, 0)
+            float3 xformOp:scale = (0.025, 0.015, 0.008)
+            double3 xformOp:translate = (-0.22, 0, 0.119)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.939373, 0, -0.342898, 0)
+            float3 xformOp:scale = (0.03, 0.05, 0.005)
+            double3 xformOp:translate = (0.365, 0, 0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.939373, 0, 0.342898, 0)
+            float3 xformOp:scale = (0.0225, 0.05, 0.005)
+            double3 xformOp:translate = (-0.31, 0, 0.112)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Xform "FL_hip" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.002408, -0.01622, 0.000239)
+        float3 physics:diagonalInertia = (0.0016644, 0.00161602, 0.00145995)
+        float physics:mass = 1.62
+        quatf physics:principalAxes = (0.66751, 0.421649, 0.565191, 0.239168)
+        double3 xformOp:translate = (0.25944, 0.075113, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def PhysicsRevoluteJoint "FL_hip_joint"
+    {
+        uniform token physics:axis = "X"
+        rel physics:body0 = </A2/base>
+        rel physics:body1 = </A2/FL_hip>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0.25944, 0.075113, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -57.868736
+        float physics:upperLimit = 57.868736
+    }
+
+    def Xform "FL_THIGH" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.003268, -0.03111, -0.053896)
+        float3 physics:diagonalInertia = (0.0293395, 0.0280448, 0.00383794)
+        float physics:mass = 3.079
+        quatf physics:principalAxes = (0.993045, 0.11348, 0.0231928, 0.0211279)
+        double3 xformOp:translate = (0.25944, 0.202903, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            double radius = 0.048
+            quatf xformOp:orient = (0.707035, 0.707179, 0, 0)
+            double3 xformOp:translate = (0, -0.04, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999988, 0, 0.00499998, 0)
+            float3 xformOp:scale = (0.0275, 0.018, 0.085)
+            double3 xformOp:translate = (-0.025, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.930508, 0, -0.366273, 0)
+            float3 xformOp:scale = (0.0085, 0.025, 0.025)
+            double3 xformOp:translate = (-0.022, 0, -0.27)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "FL_thigh_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/FL_hip>
+        rel physics:body1 = </A2/FL_THIGH>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0.12779, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -134.07213
+        float physics:upperLimit = 180.4817
+    }
+
+    def Xform "FL_calf" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, -0.0000199312, -0.136496)
+        float3 physics:diagonalInertia = (0.004600071, 0.004520826, 0.0001599714)
+        float physics:mass = 0.3663
+        quatf physics:principalAxes = (0.706884, -0.0119077, -0.0120568, 0.707127)
+        double3 xformOp:translate = (0.25944, 0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.992809, 0, -0.119712, 0)
+            float3 xformOp:scale = (0.012, 0.015, 0.05)
+            double3 xformOp:translate = (0.018, 0, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999888, 0, -0.0149994, 0)
+            float3 xformOp:scale = (0.011, 0.015, 0.04)
+            double3 xformOp:translate = (0.033, 0, -0.17)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.995004, 0, 0.0998334, 0)
+            float3 xformOp:scale = (0.01, 0.018, 0.03)
+            double3 xformOp:translate = (0.029, 0, -0.236)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.942755, 0, 0.333487, 0)
+            float3 xformOp:scale = (0.005, 0.018, 0.03)
+            double3 xformOp:translate = (0.008, 0, -0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "FL_calf_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/FL_THIGH>
+        rel physics:body1 = </A2/FL_calf>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, -0.275)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -158.7093
+        float physics:upperLimit = -30.93972
+    }
+
+    def Xform "FL_FOOT" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, -0.0000199312, -0.136496)
+        float3 physics:diagonalInertia = (0.000511119, 0.000502314, 0.0000177746)
+        float physics:mass = 0.0407
+        quatf physics:principalAxes = (0.706884, -0.0119077, -0.0120568, 0.707127)
+        double3 xformOp:translate = (0.25944, 0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Sphere "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double radius = 0.032
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def PhysicsFixedJoint "FL_FOOT_fixed"
+    {
+        rel physics:body0 = </A2/FL_calf>
+        rel physics:body1 = </A2/FL_FOOT>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+    }
+
+    def Xform "RL_hip" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00327, -0.01622, -0.000097)
+        float3 physics:diagonalInertia = (0.00167848, 0.00163116, 0.00141504)
+        float physics:mass = 1.62
+        quatf physics:principalAxes = (0.358494, 0.383537, 0.580824, 0.622113)
+        double3 xformOp:translate = (-0.25944, 0.075113, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def PhysicsRevoluteJoint "RL_hip_joint"
+    {
+        uniform token physics:axis = "X"
+        rel physics:body0 = </A2/base>
+        rel physics:body1 = </A2/RL_hip>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (-0.25944, 0.075113, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -57.868736
+        float physics:upperLimit = 57.868736
+    }
+
+    def Xform "RL_THIGH" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.003268, -0.03111, -0.053896)
+        float3 physics:diagonalInertia = (0.0293395, 0.0280448, 0.00383794)
+        float physics:mass = 3.079
+        quatf physics:principalAxes = (0.993045, 0.11348, 0.0231928, 0.0211279)
+        double3 xformOp:translate = (-0.25944, 0.202903, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            double radius = 0.048
+            quatf xformOp:orient = (0.707035, 0.707179, 0, 0)
+            double3 xformOp:translate = (0, -0.04, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999988, 0, 0.00499998, 0)
+            float3 xformOp:scale = (0.0275, 0.018, 0.085)
+            double3 xformOp:translate = (-0.025, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.930508, 0, -0.366273, 0)
+            float3 xformOp:scale = (0.0085, 0.025, 0.025)
+            double3 xformOp:translate = (-0.022, 0, -0.27)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "RL_thigh_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/RL_hip>
+        rel physics:body1 = </A2/RL_THIGH>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0.12779, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -89.38142
+        float physics:upperLimit = 225.74538
+    }
+
+    def Xform "RL_calf" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, -0.0000199312, -0.136496)
+        float3 physics:diagonalInertia = (0.004600071, 0.004520826, 0.0001599714)
+        float physics:mass = 0.3663
+        quatf physics:principalAxes = (0.706884, -0.0119077, -0.0120568, 0.707127)
+        double3 xformOp:translate = (-0.25944, 0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.992809, 0, -0.119712, 0)
+            float3 xformOp:scale = (0.012, 0.015, 0.05)
+            double3 xformOp:translate = (0.018, 0, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999888, 0, -0.0149994, 0)
+            float3 xformOp:scale = (0.011, 0.015, 0.04)
+            double3 xformOp:translate = (0.033, 0, -0.17)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.995004, 0, 0.0998334, 0)
+            float3 xformOp:scale = (0.01, 0.018, 0.03)
+            double3 xformOp:translate = (0.029, 0, -0.236)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.942755, 0, 0.333487, 0)
+            float3 xformOp:scale = (0.005, 0.018, 0.03)
+            double3 xformOp:translate = (0.008, 0, -0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "RL_calf_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/RL_THIGH>
+        rel physics:body1 = </A2/RL_calf>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, -0.275)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -158.7093
+        float physics:upperLimit = -30.93972
+    }
+
+    def Xform "RL_FOOT" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, -0.0000199312, -0.136496)
+        float3 physics:diagonalInertia = (0.000511119, 0.000502314, 0.0000177746)
+        float physics:mass = 0.0407
+        quatf physics:principalAxes = (0.706884, -0.0119077, -0.0120568, 0.707127)
+        double3 xformOp:translate = (-0.25944, 0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Sphere "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double radius = 0.032
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def PhysicsFixedJoint "RL_FOOT_fixed"
+    {
+        rel physics:body0 = </A2/RL_calf>
+        rel physics:body1 = </A2/RL_FOOT>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+    }
+
+    def Xform "FR_hip" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.002465, 0.01622, 0.000318)
+        float3 physics:diagonalInertia = (0.0016672, 0.00160755, 0.00146457)
+        float physics:mass = 1.62
+        quatf physics:principalAxes = (0.244263, 0.553086, 0.449878, 0.657299)
+        double3 xformOp:translate = (0.25944, -0.075113, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def PhysicsRevoluteJoint "FR_hip_joint"
+    {
+        uniform token physics:axis = "X"
+        rel physics:body0 = </A2/base>
+        rel physics:body1 = </A2/FR_hip>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0.25944, -0.075113, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -57.868736
+        float physics:upperLimit = 57.868736
+    }
+
+    def Xform "FR_THIGH" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.003256, 0.031125, -0.053921)
+        float3 physics:diagonalInertia = (0.029323, 0.028038, 0.00383842)
+        float physics:mass = 3.077
+        quatf physics:principalAxes = (0.993054, -0.113587, 0.0234158, -0.0198545)
+        double3 xformOp:translate = (0.25944, -0.202903, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            double radius = 0.048
+            quatf xformOp:orient = (0.707035, 0.707179, 0, 0)
+            double3 xformOp:translate = (0, 0.04, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999988, 0, 0.00499998, 0)
+            float3 xformOp:scale = (0.0275, 0.018, 0.085)
+            double3 xformOp:translate = (-0.025, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.930508, 0, -0.366273, 0)
+            float3 xformOp:scale = (0.0085, 0.025, 0.025)
+            double3 xformOp:translate = (-0.022, 0, -0.27)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "FR_thigh_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/FR_hip>
+        rel physics:body1 = </A2/FR_THIGH>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, -0.12779, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -134.07213
+        float physics:upperLimit = 180.4817
+    }
+
+    def Xform "FR_calf" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, 0.0000155479, -0.136496)
+        float3 physics:diagonalInertia = (0.004600071, 0.004520826, 0.0001599714)
+        float physics:mass = 0.3663
+        quatf physics:principalAxes = (0.707151, -0.0120743, -0.0118903, 0.706859)
+        double3 xformOp:translate = (0.25944, -0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.992809, 0, -0.119712, 0)
+            float3 xformOp:scale = (0.012, 0.015, 0.05)
+            double3 xformOp:translate = (0.018, 0, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999888, 0, -0.0149994, 0)
+            float3 xformOp:scale = (0.011, 0.015, 0.04)
+            double3 xformOp:translate = (0.033, 0, -0.17)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.995004, 0, 0.0998334, 0)
+            float3 xformOp:scale = (0.01, 0.018, 0.03)
+            double3 xformOp:translate = (0.029, 0, -0.236)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.942755, 0, 0.333487, 0)
+            float3 xformOp:scale = (0.005, 0.018, 0.03)
+            double3 xformOp:translate = (0.008, 0, -0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "FR_calf_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/FR_THIGH>
+        rel physics:body1 = </A2/FR_calf>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, -0.275)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -158.7093
+        float physics:upperLimit = -30.93972
+    }
+
+    def Xform "FR_FOOT" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, 0.0000155479, -0.136496)
+        float3 physics:diagonalInertia = (0.000511119, 0.000502314, 0.0000177746)
+        float physics:mass = 0.0407
+        quatf physics:principalAxes = (0.707151, -0.0120743, -0.0118903, 0.706859)
+        double3 xformOp:translate = (0.25944, -0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Sphere "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double radius = 0.032
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def PhysicsFixedJoint "FR_FOOT_fixed"
+    {
+        rel physics:body0 = </A2/FR_calf>
+        rel physics:body1 = </A2/FR_FOOT>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+    }
+
+    def Xform "RR_hip" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.00327, 0.01622, -0.000037)
+        float3 physics:diagonalInertia = (0.00167769, 0.00163476, 0.00141225)
+        float physics:mass = 1.62
+        quatf physics:principalAxes = (0.616206, 0.585144, 0.36648, 0.378931)
+        double3 xformOp:translate = (-0.25944, -0.075113, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def PhysicsRevoluteJoint "RR_hip_joint"
+    {
+        uniform token physics:axis = "X"
+        rel physics:body0 = </A2/base>
+        rel physics:body1 = </A2/RR_hip>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (-0.25944, -0.075113, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -57.868736
+        float physics:upperLimit = 57.868736
+    }
+
+    def Xform "RR_THIGH" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (-0.003256, 0.031125, -0.053921)
+        float3 physics:diagonalInertia = (0.029323, 0.028038, 0.00383842)
+        float physics:mass = 3.077
+        quatf physics:principalAxes = (0.993054, -0.113587, 0.0234158, -0.0198545)
+        double3 xformOp:translate = (-0.25944, -0.202903, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cylinder "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.12
+            double radius = 0.048
+            quatf xformOp:orient = (0.707035, 0.707179, 0, 0)
+            double3 xformOp:translate = (0, 0.04, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999988, 0, 0.00499998, 0)
+            float3 xformOp:scale = (0.0275, 0.018, 0.085)
+            double3 xformOp:translate = (-0.025, 0, -0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.930508, 0, -0.366273, 0)
+            float3 xformOp:scale = (0.0085, 0.025, 0.025)
+            double3 xformOp:translate = (-0.022, 0, -0.27)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "RR_thigh_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/RR_hip>
+        rel physics:body1 = </A2/RR_THIGH>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, -0.12779, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -89.38142
+        float physics:upperLimit = 225.74538
+    }
+
+    def Xform "RR_calf" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, 0.0000155479, -0.136496)
+        float3 physics:diagonalInertia = (0.004600071, 0.004520826, 0.0001599714)
+        float physics:mass = 0.3663
+        quatf physics:principalAxes = (0.707151, -0.0120743, -0.0118903, 0.706859)
+        double3 xformOp:translate = (-0.25944, -0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.992809, 0, -0.119712, 0)
+            float3 xformOp:scale = (0.012, 0.015, 0.05)
+            double3 xformOp:translate = (0.018, 0, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.999888, 0, -0.0149994, 0)
+            float3 xformOp:scale = (0.011, 0.015, 0.04)
+            double3 xformOp:translate = (0.033, 0, -0.17)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.995004, 0, 0.0998334, 0)
+            float3 xformOp:scale = (0.01, 0.018, 0.03)
+            double3 xformOp:translate = (0.029, 0, -0.236)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Cube "geom_3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 2
+            quatf xformOp:orient = (0.942755, 0, 0.333487, 0)
+            float3 xformOp:scale = (0.005, 0.018, 0.03)
+            double3 xformOp:translate = (0.008, 0, -0.23)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def PhysicsRevoluteJoint "RR_calf_joint"
+    {
+        uniform token physics:axis = "Y"
+        rel physics:body0 = </A2/RR_THIGH>
+        rel physics:body1 = </A2/RR_calf>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, -0.275)
+        point3f physics:localPos1 = (0, 0, 0)
+        float physics:lowerLimit = -158.7093
+        float physics:upperLimit = -30.93972
+    }
+
+    def Xform "RR_FOOT" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        point3f physics:centerOfMass = (0.0102138, 0.0000155479, -0.136496)
+        float3 physics:diagonalInertia = (0.000511119, 0.000502314, 0.0000177746)
+        float physics:mass = 0.0407
+        quatf physics:principalAxes = (0.707151, -0.0120743, -0.0118903, 0.706859)
+        double3 xformOp:translate = (-0.25944, -0.202903, -0.275)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Sphere "geom_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double radius = 0.032
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, -0.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+        }
+    }
+
+    def PhysicsFixedJoint "RR_FOOT_fixed"
+    {
+        rel physics:body0 = </A2/RR_calf>
+        rel physics:body1 = </A2/RR_FOOT>
+        bool physics:collisionEnabled = 0
+        point3f physics:localPos0 = (0, 0, 0)
+        point3f physics:localPos1 = (0, 0, 0)
+    }
+}
